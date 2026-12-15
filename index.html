@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loundry ZaFa — Portofolio &amp; Redeem Voucher Resmi</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #111827;
+      --paper: #fafaf9;
+      --accent-orange: #ff5500;
+      --accent-yellow: #fbbf24;
+      --accent-mint: #a7f3d0;
+      --accent-teal: #0f766e;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, rgba(17, 24, 39, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 24, 39, 0.055) 1px, transparent 1px);
+      background-size: 26px 26px;
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+    .brutal-card {
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    .brutal-card-lg {
+      background: #ffffff;
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .brutal-btn {
+      position: relative;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brutal-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    .brutal-btn:active,
+    .brutal-btn.is-clicked {
+      transform: translate(3px, 3px) scale(0.98);
+      box-shadow: 0px 0px 0px var(--ink);
+    }
+
+    .click-ripple {
+      position: absolute;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.55);
+      transform: scale(0);
+      animation: ripple-anim 0.45s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes ripple-anim {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* Bidirectional Scroll Reveal (Atas <-> Bawah) */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(-34px) scale(0.985);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .scroll-reveal[data-dir="down"] {
+      transform: translateY(34px) scale(0.985);
+    }
+
+    .scroll-reveal[data-dir="up"] {
+      transform: translateY(-34px) scale(0.985);
+    }
+
+    .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @keyframes gentle-bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-bob {
+      animation: gentle-bob 3s ease-in-out infinite;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f4f4f5; }
+    ::-webkit-scrollbar-thumb { background: #111827; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-[#fafaf9]/95 backdrop-blur border-b-2 border-[#111827]">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#ff5500] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] flex items-center justify-center text-white font-display font-bold text-lg">
+          LZ
+        </div>
+        <div>
+          <div class="font-display font-bold text-base leading-tight tracking-tight">Loundry ZaFa</div>
+          <div class="text-[11px] font-medium text-zinc-600">Bisa Kilat 1 Hari Jadi • Antar Jemput</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-mode-main" type="button" class="brutal-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wide bg-[#ff5500] text-white flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Web Utama</span>
+        </button>
+        <button id="btn-mode-dev" type="button" class="brutal-btn px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wide bg-white text-[#111827] flex items-center gap-1.5">
+          <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+          <span>Web Dev</span>
+          <span id="dev-count-pill" class="px-1.5 py-0.5 text-[10px] rounded-full bg-[#fbbf24] border border-[#111827]">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Section Pills -->
+    <div id="main-subnav" class="max-w-5xl mx-auto px-4 pb-3 flex flex-wrap gap-2">
+      <a href="#hero" class="brutal-btn px-3 py-1 rounded-full bg-white text-[11px] font-bold uppercase tracking-wide hover:bg-[#fbbf24]">Beranda</a>
+      <a href="#redeem-section" class="brutal-btn px-3 py-1 rounded-full bg-[#fbbf24] text-[11px] font-bold uppercase tracking-wide">Tukar Voucher %</a>
+      <a href="#layanan" class="brutal-btn px-3 py-1 rounded-full bg-white text-[11px] font-bold uppercase tracking-wide hover:bg-[#a7f3d0]">Daftar Harga</a>
+      <a href="#kalkulator" class="brutal-btn px-3 py-1 rounded-full bg-white text-[11px] font-bold uppercase tracking-wide hover:bg-[#a7f3d0]">Estimasi Biaya</a>
+      <a href="#portofolio" class="brutal-btn px-3 py-1 rounded-full bg-white text-[11px] font-bold uppercase tracking-wide hover:bg-[#a7f3d0]">Alur &amp; Kualitas</a>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: WEB UTAMA (PELANGGAN) ==================== -->
+  <main id="view-main" class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-12">
+
+    <!-- HERO SECTION (Clean Neo-Brutalist, No Photo) -->
+    <section id="hero" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="flex flex-wrap gap-2">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fbbf24] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-xs font-extrabold uppercase tracking-wider animate-bob">
+            <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+            <span>BISA KILAT 1 HARI JADI!</span>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#a7f3d0] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-xs font-extrabold uppercase tracking-wider">
+            <i data-lucide="bike" class="w-3.5 h-3.5"></i>
+            <span>BISA ANTAR JEMPUT</span>
+          </div>
+        </div>
+
+        <h1 class="font-display font-bold text-4xl sm:text-5xl leading-[1.08] tracking-tight">
+          Cucian Bersih, Wangi,
+          <span class="inline-block mt-1 px-3 py-1 rounded-xl bg-[#ff5500] text-white border-2 border-[#111827] shadow-[4px_4px_0px_#111827]">
+            Pakai Setrika Uap.
+          </span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-zinc-700 leading-relaxed max-w-xl">
+          <strong>Loundry ZaFa</strong> melayani cuci &amp; setrika harian dengan harga hemat mulai <strong>Rp 3.500/kg</strong>, proses <strong>setrika uap boiler gas</strong> yang rapi dan higienis, serta layanan <strong>kilat 1 hari jadi</strong> dan antar jemput.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#redeem-section" class="brutal-btn px-5 py-3 rounded-xl bg-[#ff5500] text-white font-bold text-sm flex items-center gap-2">
+            <i data-lucide="percent" class="w-4 h-4"></i>
+            <span>TUKAR VOUCHER DISKON % ↓</span>
+          </a>
+          <a href="#kalkulator" class="brutal-btn px-5 py-3 rounded-xl bg-white text-[#111827] font-bold text-sm flex items-center gap-2">
+            <i data-lucide="calculator" class="w-4 h-4"></i>
+            <span>HITUNG ESTIMASI</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Info & Highlights Card (Replaces Photo) -->
+      <div class="lg:col-span-5">
+        <div class="brutal-card-lg p-5 bg-white space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b-2 border-[#111827]">
+            <span class="font-mono-code text-xs font-bold flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ff5500] border border-[#111827]"></span>
+              ZAFA // INFO LAYANAN
+            </span>
+            <span class="px-2 py-0.5 rounded-md bg-[#111827] text-white text-[10px] font-bold uppercase">ACTIVE</span>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between p-3 rounded-xl border-2 border-[#111827] bg-[#fffbeb]">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="zap" class="w-4 h-4 text-[#ff5500]"></i>
+                <span class="text-xs font-bold">Layanan Kilat</span>
+              </div>
+              <span class="font-mono-code text-xs font-extrabold text-[#ff5500]">1 HARI JADI</span>
+            </div>
+
+            <div class="flex items-center justify-between p-3 rounded-xl border-2 border-[#111827] bg-[#a7f3d0]/40">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="flame" class="w-4 h-4 text-[#0f766e]"></i>
+                <span class="text-xs font-bold">Setrika Uap Boiler</span>
+              </div>
+              <span class="font-mono-code text-xs font-extrabold">Rp 3.500/kg</span>
+            </div>
+
+            <div class="flex items-center justify-between p-3 rounded-xl border-2 border-[#111827] bg-white">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-basket" class="w-4 h-4 text-[#111827]"></i>
+                <span class="text-xs font-bold">Cuci Kering</span>
+              </div>
+              <span class="font-mono-code text-xs font-extrabold">Rp 3.500/kg</span>
+            </div>
+
+            <div class="flex items-center justify-between p-3 rounded-xl border-2 border-[#111827] bg-white">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="shirt" class="w-4 h-4 text-[#111827]"></i>
+                <span class="text-xs font-bold">Cuci Setrika</span>
+              </div>
+              <span class="font-mono-code text-xs font-extrabold">Rp 4.500/kg</span>
+            </div>
+          </div>
+
+          <div class="pt-1 flex items-center justify-between text-xs font-bold">
+            <span class="text-zinc-600">WhatsApp CS Resmi</span>
+            <span class="font-mono-code px-2.5 py-1 rounded-lg bg-[#fbbf24] border border-[#111827]">085806959561</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REDEEM VOUCHER ENGINE (% -> Auto Convert ke Rupiah) -->
+    <section id="redeem-section" class="scroll-reveal">
+      <div class="brutal-card-lg p-5 sm:p-7 bg-white">
+        <div class="brutal-card px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 mb-6 bg-[#fafaf9]">
+          <div class="font-mono-code text-xs sm:text-sm font-bold flex items-center gap-2">
+            <span class="text-[#ff5500]">&lt;/&gt;</span>
+            <span>ENGINE 01 / REDEEM VOUCHER DISKON %</span>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-md bg-[#111827] text-white text-[11px] font-bold tracking-wider uppercase">REAL &amp; VALID</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <label for="redeem-input" class="font-mono-code text-xs font-bold uppercase tracking-wider text-zinc-800">
+            01. MASUKKAN KODE REDEEM DARI STATUS / CHANNEL / GRUP
+          </label>
+          <span class="px-2.5 py-0.5 rounded-md border border-[#111827] bg-white text-[11px] font-bold">Auto-Konversi % ke Rp</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 mb-4">
+          <div class="relative flex-1 flex items-center border-2 border-[#111827] rounded-xl bg-white shadow-[3px_3px_0px_#111827] focus-within:ring-2 focus-within:ring-[#ff5500]">
+            <input
+              id="redeem-input"
+              type="text"
+              placeholder="Contoh: ZAFA10 atau kode dari Dev..."
+              class="w-full px-4 py-3.5 bg-transparent font-mono-code font-bold text-sm sm:text-base uppercase outline-none placeholder:normal-case placeholder:font-normal placeholder:text-zinc-400"
+            />
+            <button id="btn-paste-code" type="button" class="brutal-btn mr-2 px-3 py-1.5 rounded-lg bg-[#fbbf24] text-[11px] font-extrabold uppercase shrink-0">
+              PASTE
+            </button>
+          </div>
+          <button id="btn-redeem-now" type="button" class="brutal-btn px-6 py-3.5 rounded-xl bg-[#ff5500] text-white font-extrabold text-sm uppercase tracking-wide flex items-center justify-center gap-2 shrink-0">
+            <span>TUKAR KODE SEKARANG</span>
+            <i data-lucide="arrow-down-circle" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-600">
+          <span class="font-semibold">Kode promo aktif untuk uji coba:</span>
+          <div id="sample-codes-bar" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div id="redeem-result-box" class="hidden mt-6"></div>
+      </div>
+    </section>
+
+    <!-- LAYANAN UNGGULAN & DAFTAR HARGA -->
+    <section id="layanan" class="space-y-5">
+      <div class="scroll-reveal flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-[#a7f3d0] border-2 border-[#111827] text-[11px] font-extrabold uppercase tracking-wider mb-2">
+            02. DAFTAR HARGA &amp; LAYANAN
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl">Tarif Hemat Loundry ZaFa</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-zinc-600 max-w-md">Klik kartu layanan untuk langsung menghitung estimasi biaya &amp; potongan diskon %.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <button type="button" data-service="Cuci Kering" data-price="3500" data-unit="kg" class="service-card scroll-reveal brutal-btn text-left p-5 rounded-2xl bg-white flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between w-full">
+            <div class="w-11 h-11 rounded-xl bg-[#a7f3d0] border-2 border-[#111827] flex items-center justify-center">
+              <i data-lucide="shopping-basket" class="w-5 h-5"></i>
+            </div>
+            <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded bg-zinc-100 border border-[#111827]">Rp 3.500/kg</span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg">Cuci Kering</h3>
+            <p class="text-xs text-zinc-600 mt-1">Cuci bersih, bilas pewangi, dan pengeringan higienis siap lipat.</p>
+          </div>
+        </button>
+
+        <button type="button" data-service="Cuci Setrika" data-price="4500" data-unit="kg" class="service-card scroll-reveal brutal-btn text-left p-5 rounded-2xl bg-white flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between w-full">
+            <div class="w-11 h-11 rounded-xl bg-[#fbbf24] border-2 border-[#111827] flex items-center justify-center">
+              <i data-lucide="shirt" class="w-5 h-5"></i>
+            </div>
+            <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded bg-zinc-100 border border-[#111827]">Rp 4.500/kg</span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg">Cuci Setrika</h3>
+            <p class="text-xs text-zinc-600 mt-1">Paket komplit cuci wangi + setrika uap rapi siap masuk lemari.</p>
+          </div>
+        </button>
+
+        <button type="button" data-service="Setrika Uap" data-price="3500" data-unit="kg" class="service-card scroll-reveal brutal-btn text-left p-5 rounded-2xl bg-[#fffbeb] flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between w-full">
+            <div class="w-11 h-11 rounded-xl bg-[#ff5500] text-white border-2 border-[#111827] flex items-center justify-center">
+              <i data-lucide="flame" class="w-5 h-5"></i>
+            </div>
+            <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded bg-[#fbbf24] border border-[#111827]">Rp 3.500/kg</span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg">Setrika Uap Saja</h3>
+            <p class="text-xs text-zinc-600 mt-1">Setrika uap boiler gas (non-listrik), licin cepat tanpa risiko gosong.</p>
+          </div>
+        </button>
+
+        <button type="button" data-service="Bedcover & Seprei" data-price="25000" data-unit="pcs" class="service-card scroll-reveal brutal-btn text-left p-5 rounded-2xl bg-white flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between w-full">
+            <div class="w-11 h-11 rounded-xl bg-sky-200 border-2 border-[#111827] flex items-center justify-center">
+              <i data-lucide="bed-double" class="w-5 h-5"></i>
+            </div>
+            <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded bg-zinc-100 border border-[#111827]">Rp 25.000/pcs</span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg">Bedcover &amp; Seprei</h3>
+            <p class="text-xs text-zinc-600 mt-1">Cuci mendalam bebas tungau, lembut, dan wangi tahan lama.</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- KALKULATOR ESTIMASI HARGA & KONVERSI DISKON % -->
+    <section id="kalkulator" class="scroll-reveal">
+      <div class="brutal-card-lg p-5 sm:p-7 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b-2 border-[#111827] mb-5">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded bg-[#fbbf24] border border-[#111827] text-[10px] font-extrabold uppercase">03. KALKULATOR PINTAR</span>
+            <h2 class="font-display font-bold text-xl sm:text-2xl mt-1">Simulasi Biaya &amp; Konversi Diskon %</h2>
+          </div>
+          <div id="calc-voucher-badge" class="hidden px-3 py-1.5 rounded-xl bg-[#a7f3d0] border-2 border-[#111827] text-xs font-bold"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <div class="space-y-4">
+            <div>
+              <label for="calc-service" class="block text-xs font-bold uppercase mb-1.5">Pilih Layanan</label>
+              <select id="calc-service" class="w-full px-3.5 py-3 rounded-xl border-2 border-[#111827] bg-white font-semibold text-sm outline-none">
+                <option value="Cuci Kering|3500|kg">Cuci Kering — Rp 3.500 / kg</option>
+                <option value="Cuci Setrika|4500|kg" selected>Cuci Setrika — Rp 4.500 / kg</option>
+                <option value="Setrika Uap|3500|kg">Setrika Uap Saja (Boiler Gas) — Rp 3.500 / kg</option>
+                <option value="Bedcover & Seprei|25000|pcs">Bedcover &amp; Seprei — Rp 25.000 / pcs</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold uppercase mb-1.5">
+                <label for="calc-qty">Jumlah (<span id="calc-unit-label">kg</span>)</label>
+                <span id="calc-qty-display" class="font-mono-code text-[#ff5500]">3 kg</span>
+              </div>
+              <input id="calc-qty" type="range" min="1" max="20" value="3" class="w-full accent-[#ff5500] cursor-pointer" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="flex items-center justify-between p-3 rounded-xl border-2 border-[#111827] bg-[#fafaf9] cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="truck" class="w-4 h-4 text-[#ff5500]"></i>
+                  <span class="text-xs font-bold">Antar Jemput</span>
+                </div>
+                <input id="calc-delivery" type="checkbox" checked class="w-4 h-4 accent-[#ff5500] cursor-pointer" />
+              </label>
+
+              <label class="flex items-center justify-between p-3 rounded-xl border-2 border-[#111827] bg-[#fffbeb] cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="zap" class="w-4 h-4 text-[#ff5500]"></i>
+                  <div>
+                    <div class="text-xs font-bold">Kilat 1 Hari Jadi</div>
+                    <div class="text-[10px] font-mono-code font-bold text-[#ff5500]">+Rp 1.000 / kg</div>
+                  </div>
+                </div>
+                <input id="calc-express" type="checkbox" class="w-4 h-4 accent-[#ff5500] cursor-pointer" />
+              </label>
+            </div>
+          </div>
+
+          <div class="brutal-card p-5 bg-[#fafaf9] space-y-3">
+            <div class="text-xs font-mono-code font-bold uppercase text-zinc-500">RINGKASAN ESTIMASI</div>
+            <div class="flex justify-between text-sm">
+              <span>Biaya Laundry</span>
+              <span id="calc-subtotal" class="font-mono-code font-bold">Rp 13.500</span>
+            </div>
+            <div id="calc-express-row" class="hidden flex justify-between text-sm text-[#ff5500]">
+              <span>Tambahan Kilat (1 Hari Jadi)</span>
+              <span id="calc-express-fee" class="font-mono-code font-bold">+ Rp 0</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span id="calc-discount-label">Potongan Voucher (0%)</span>
+              <span id="calc-discount" class="font-mono-code font-bold text-[#0f766e]">- Rp 0</span>
+            </div>
+            <div class="border-t-2 border-dashed border-[#111827] pt-3 flex justify-between items-baseline">
+              <span class="font-bold text-sm">Total Dibayar</span>
+              <span id="calc-total" class="font-display font-bold text-2xl text-[#ff5500]">Rp 13.500</span>
+            </div>
+            <button id="btn-order-wa" type="button" class="brutal-btn w-full py-3 rounded-xl bg-[#111827] text-white font-bold text-sm flex items-center justify-center gap-2 mt-2">
+              <i data-lucide="message-circle" class="w-4 h-4 text-[#a7f3d0]"></i>
+              <span>PESAN &amp; KIRIM BUKTI KE WA CS</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTOFOLIO ALUR KERJA & KEUNGGULAN -->
+    <section id="portofolio" class="space-y-5">
+      <div class="scroll-reveal">
+        <span class="inline-block px-3 py-1 rounded-full bg-white border-2 border-[#111827] text-[11px] font-extrabold uppercase tracking-wider mb-2">
+          04. STANDAR KUALITAS ZAFA
+        </span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl">Alur Pengerjaan Bersih • Wangi • Rapi • Higienis</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="scroll-reveal brutal-card p-5 bg-white space-y-2">
+          <div class="font-mono-code text-xs font-bold text-[#ff5500]">STEP 01</div>
+          <h3 class="font-display font-bold text-base">Jemput Cepat</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed">Konfirmasi via WhatsApp, kurir kami siap menjemput pakaian kotor langsung ke lokasi Anda.</p>
+        </div>
+        <div class="scroll-reveal brutal-card p-5 bg-[#a7f3d0]/40 space-y-2">
+          <div class="font-mono-code text-xs font-bold text-[#0f766e]">STEP 02</div>
+          <h3 class="font-display font-bold text-base">Cuci Terpisah</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed">Pakaian dicuci terpisah per pelanggan menggunakan deterjen lembut dan pewangi tahan lama.</p>
+        </div>
+        <div class="scroll-reveal brutal-card p-5 bg-[#fbbf24]/30 space-y-2">
+          <div class="font-mono-code text-xs font-bold text-amber-800">STEP 03</div>
+          <h3 class="font-display font-bold text-base">Setrika Uap Boiler</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed">Menggunakan setrika uap boiler bertenaga gas yang mensterilkan serat kain &amp; hasil ekstra licin.</p>
+        </div>
+        <div class="scroll-reveal brutal-card p-5 bg-white space-y-2">
+          <div class="font-mono-code text-xs font-bold text-[#111827]">STEP 04</div>
+          <h3 class="font-display font-bold text-base">Kilat 1 Hari &amp; Antar</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed">Bisa kilat 1 hari jadi, dikemas rapi higienis, lalu diantar kembali ke depan pintu rumah Anda.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== VIEW 2: WEB DEV (CREATE KODE REDEEM %) ==================== -->
+  <section id="view-dev" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-8">
+    <div id="dev-lock-panel" class="max-w-md mx-auto brutal-card-lg p-6 bg-white space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="px-2.5 py-1 rounded-md bg-[#111827] text-white font-mono-code text-xs font-bold">DEV PORTAL // AUTH</span>
+        <i data-lucide="lock" class="w-5 h-5 text-[#ff5500]"></i>
+      </div>
+      <h2 class="font-display font-bold text-xl">Masuk ke Panel Developer</h2>
+      <p class="text-xs text-zinc-600">Masukkan PIN Developer untuk membuat dan mengelola kode redeem diskon (%) resmi Loundry ZaFa.</p>
+      <div class="flex gap-2">
+        <input id="dev-pin-input" type="password" placeholder="Masukkan PIN Developer" class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-[#111827] font-mono-code text-sm outline-none" />
+        <button id="btn-dev-unlock" type="button" class="brutal-btn px-4 py-2.5 rounded-xl bg-[#ff5500] text-white font-bold text-xs uppercase">MASUK</button>
+      </div>
+    </div>
+
+    <div id="dev-dashboard" class="hidden space-y-8">
+      <div class="brutal-card-lg p-5 sm:p-7 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-[#111827] mb-5">
+          <div>
+            <span class="px-2.5 py-0.5 rounded bg-[#ff5500] text-white border border-[#111827] font-mono-code text-[11px] font-bold uppercase">DEV MODE ACTIVE</span>
+            <h2 class="font-display font-bold text-2xl mt-1">Create Kode Redeem Diskon (%)</h2>
+          </div>
+          <button id="btn-dev-lock" type="button" class="brutal-btn px-3 py-1.5 rounded-xl bg-zinc-100 text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Kunci Panel</span>
+          </button>
+        </div>
+
+        <form id="dev-create-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label for="dev-code" class="block text-xs font-bold uppercase mb-1.5">Kode Redeem</label>
+            <div class="flex gap-1.5">
+              <input id="dev-code" type="text" required placeholder="ZAFA25" class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111827] font-mono-code font-bold text-sm uppercase outline-none" />
+              <button id="btn-gen-code" type="button" title="Buat kode acak" class="brutal-btn px-2.5 rounded-xl bg-[#fbbf24] text-xs font-bold">
+                <i data-lucide="shuffle" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="dev-percent" class="block text-xs font-bold uppercase mb-1.5">Diskon (%)</label>
+            <input id="dev-percent" type="number" min="1" max="100" step="1" value="15" required class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111827] font-mono-code font-bold text-sm outline-none" />
+          </div>
+
+          <div>
+            <label for="dev-quota" class="block text-xs font-bold uppercase mb-1.5">Kuota Klaim</label>
+            <input id="dev-quota" type="number" min="1" max="999" value="10" required class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111827] font-mono-code font-bold text-sm outline-none" />
+          </div>
+
+          <div>
+            <label for="dev-note" class="block text-xs font-bold uppercase mb-1.5">Target Share</label>
+            <select id="dev-note" class="w-full px-3 py-2.5 rounded-xl border-2 border-[#111827] bg-white font-semibold text-sm outline-none">
+              <option value="Status WhatsApp">Status WhatsApp</option>
+              <option value="Channel Resmi">Channel Resmi</option>
+              <option value="Grup Pelanggan">Grup Pelanggan</option>
+              <option value="Promo Kilat 1 Hari">Promo Kilat 1 Hari</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap justify-end gap-3 pt-2">
+            <button type="submit" class="brutal-btn px-6 py-3 rounded-xl bg-[#ff5500] text-white font-extrabold text-sm uppercase flex items-center gap-2">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              <span>CREATE &amp; AKTIFKAN KODE %</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="brutal-card-lg p-5 sm:p-7 bg-white space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display font-bold text-xl">Daftar Kode Redeem Aktif</h3>
+          <span class="text-xs text-zinc-600">Salin teks promosi untuk dibagikan ke Status / Channel / Grup</span>
+        </div>
+        <div id="dev-voucher-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t-2 border-[#111827] bg-white mt-12">
+    <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-600">
+      <div class="font-bold text-[#111827]">© 2026 Loundry ZaFa • Kilat 1 Hari Jadi • Setrika Uap Boiler</div>
+      <div class="flex items-center gap-3">
+        <span class="font-mono-code font-bold text-[#111827]">HP / WA: 085806959561</span>
+        <button id="btn-footer-wa" type="button" class="brutal-btn px-3 py-1.5 rounded-lg bg-[#a7f3d0] text-[#111827] font-bold">Chat CS</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const WA_NUMBER = '6285806959561';
+      const STORAGE_KEY = 'loundry_zafa_vouchers_v2';
+      const DEV_PIN = '240711';
+
+      const DEFAULT_VOUCHERS = [
+        { code: 'ZAFA10', percent: 10, quota: 25, used: 0, note: 'Status WhatsApp', active: true, createdAt: '2026-12-15' },
+        { code: 'KILAT15', percent: 15, quota: 30, used: 0, note: 'Channel Resmi', active: true, createdAt: '2026-12-15' },
+        { code: 'UAP20', percent: 20, quota: 15, used: 0, note: 'Grup Pelanggan', active: true, createdAt: '2026-12-15' }
+      ];
+
+      let vouchers = [];
+      let devUnlocked = false;
+      let activeRedeemedVoucher = null;
+      let lastProofId = null;
+
+      function loadVouchers() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              vouchers = parsed;
+              return;
+            }
+          }
+        } catch (e) {}
+        vouchers = JSON.parse(JSON.stringify(DEFAULT_VOUCHERS));
+        saveVouchers();
+      }
+
+      function saveVouchers() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(vouchers));
+        } catch (e) {}
+      }
+
+      function formatRp(num) {
+        return 'Rp ' + Math.round(Number(num || 0)).toLocaleString('id-ID');
+      }
+
+      function showToast(msg, type) {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const bg = type === 'error' ? 'bg-rose-500 text-white' : type === 'success' ? 'bg-[#a7f3d0] text-[#111827]' : 'bg-[#fbbf24] text-[#111827]';
+        el.className = `pointer-events-auto brutal-card px-4 py-3 text-xs font-bold ${bg} transition-all duration-300`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          setTimeout(() => el.remove(), 300);
+        }, 2800);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+      }
+
+      function initButtonAnimations() {
+        document.addEventListener('click', function (e) {
+          const btn = e.target.closest('.brutal-btn');
+          if (!btn) return;
+          btn.classList.add('is-clicked');
+          setTimeout(() => btn.classList.remove('is-clicked'), 160);
+
+          const rect = btn.getBoundingClientRect();
+          const ripple = document.createElement('span');
+          const size = Math.max(rect.width, rect.height);
+          ripple.className = 'click-ripple';
+          ripple.style.width = ripple.style.height = size + 'px';
+          ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+          ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+          btn.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 480);
+        });
+      }
+
+      function initScrollReveal() {
+        let lastScrollY = window.scrollY || 0;
+        let scrollDir = 'down';
+
+        window.addEventListener('scroll', function () {
+          const currentY = window.scrollY || 0;
+          scrollDir = currentY >= lastScrollY ? 'down' : 'up';
+          lastScrollY = currentY;
+        }, { passive: true });
+
+        const items = document.querySelectorAll('.scroll-reveal');
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            const el = entry.target;
+            if (entry.isIntersecting) {
+              el.setAttribute('data-dir', scrollDir);
+              requestAnimationFrame(() => el.classList.add('is-visible'));
+            } else {
+              const rect = entry.boundingClientRect;
+              el.setAttribute('data-dir', rect.top < 0 ? 'up' : 'down');
+              el.classList.remove('is-visible');
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+        items.forEach((el) => observer.observe(el));
+      }
+
+      function setMode(mode) {
+        const viewMain = document.getElementById('view-main');
+        const viewDev = document.getElementById('view-dev');
+        const subnav = document.getElementById('main-subnav');
+        const btnMain = document.getElementById('btn-mode-main');
+        const btnDev = document.getElementById('btn-mode-dev');
+
+        if (mode === 'dev') {
+          viewMain.classList.add('hidden');
+          subnav.classList.add('hidden');
+          viewDev.classList.remove('hidden');
+          btnDev.classList.remove('bg-white', 'text-[#111827]');
+          btnDev.classList.add('bg-[#ff5500]', 'text-white');
+          btnMain.classList.remove('bg-[#ff5500]', 'text-white');
+          btnMain.classList.add('bg-white', 'text-[#111827]');
+          if (devUnlocked) renderDevList();
+        } else {
+          viewDev.classList.add('hidden');
+          viewMain.classList.remove('hidden');
+          subnav.classList.remove('hidden');
+          btnMain.classList.remove('bg-white', 'text-[#111827]');
+          btnMain.classList.add('bg-[#ff5500]', 'text-white');
+          btnDev.classList.remove('bg-[#ff5500]', 'text-white');
+          btnDev.classList.add('bg-white', 'text-[#111827]');
+          renderSampleCodes();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderSampleCodes() {
+        const bar = document.getElementById('sample-codes-bar');
+        const activeList = vouchers.filter((v) => v.active && v.used < v.quota).slice(0, 4);
+        document.getElementById('dev-count-pill').textContent = vouchers.filter((v) => v.active && v.used < v.quota).length;
+
+        bar.innerHTML = '';
+        if (activeList.length === 0) {
+          bar.innerHTML = '<span class="text-zinc-400 italic">Belum ada kode aktif. Buat di Web Dev.</span>';
+          return;
+        }
+        activeList.forEach((v) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'brutal-btn px-2 py-0.5 rounded-md bg-white font-mono-code text-[11px] font-bold hover:bg-[#fbbf24]';
+          btn.textContent = `${v.code} (${v.percent}%)`;
+          btn.addEventListener('click', () => {
+            document.getElementById('redeem-input').value = v.code;
+            showToast(`Kode ${v.code} dimasukkan! Klik Tukar Kode.`, 'info');
+          });
+          bar.appendChild(btn);
+        });
+      }
+
+      function getCurrentSubtotal() {
+        const select = document.getElementById('calc-service');
+        const [, priceStr] = select.value.split('|');
+        const qty = Number(document.getElementById('calc-qty').value);
+        const isExpress = document.getElementById('calc-express').checked;
+        return (Number(priceStr) * qty) + (isExpress ? 1000 * qty : 0);
+      }
+
+      function renderRedeemSuccessBox() {
+        if (!activeRedeemedVoucher) return;
+        const v = activeRedeemedVoucher;
+        const box = document.getElementById('redeem-result-box');
+        const billInput = document.getElementById('redeem-bill-input');
+        const billAmount = billInput ? Math.max(0, Number(billInput.value || 0)) : getCurrentSubtotal();
+        const discountRp = Math.round((billAmount * v.percent) / 100);
+        const finalRp = Math.max(0, billAmount - discountRp);
+
+        const waText = encodeURIComponent(
+          `Halo CS Loundry ZaFa! Saya mau klaim Voucher Diskon resmi:\n` +
+          `• Kode Voucher: ${v.code}\n` +
+          `• Diskon: ${v.percent}%\n` +
+          `• Biaya Laundry: ${formatRp(billAmount)}\n` +
+          `• Nominal Potongan: ${formatRp(discountRp)}\n` +
+          `• Total Bayar: ${formatRp(finalRp)}\n` +
+          `• ID Bukti Valid: ${lastProofId}\n` +
+          `Mohon diproses ya!`
+        );
+        const waUrl = `https://wa.me/${WA_NUMBER}?text=${waText}`;
+
+        const existingBillVal = billAmount;
+        box.className = 'mt-6 brutal-card p-5 bg-[#a7f3d0]/40 space-y-4';
+        box.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#111827] text-[#a7f3d0] font-mono-code text-[11px] font-bold">
+                <span>VALID &amp; TERVERIFIKASI</span>
+              </div>
+              <div class="font-display font-bold text-xl sm:text-2xl text-[#111827]">
+                Diskon ${v.percent}% (Potongan ${formatRp(discountRp)})
+              </div>
+              <div class="font-mono-code text-xs text-zinc-700">
+                Kode: <strong>${v.code}</strong> • Bukti: <strong>${lastProofId}</strong> • Sisa Kuota: ${v.quota - v.used}
+              </div>
+            </div>
+            <a id="redeem-wa-link" href="${waUrl}" target="_blank" rel="noopener noreferrer" class="brutal-btn px-5 py-3 rounded-xl bg-[#ff5500] text-white font-extrabold text-xs sm:text-sm uppercase flex items-center justify-center gap-2 shrink-0">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>KIRIM BUKTI KE WA CS →</span>
+            </a>
+          </div>
+          <div class="pt-3 border-t-2 border-dashed border-[#111827] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <label for="redeem-bill-input" class="text-xs font-bold">Sesuaikan Total Biaya Laundry Anda (Rp) untuk konversi % otomatis:</label>
+            <div class="flex items-center gap-2">
+              <input id="redeem-bill-input" type="number" min="0" step="500" value="${existingBillVal}" class="w-36 px-3 py-1.5 rounded-lg border-2 border-[#111827] bg-white font-mono-code font-bold text-sm outline-none" />
+              <span class="font-mono-code text-xs font-bold text-[#0f766e]">Bayar: ${formatRp(finalRp)}</span>
+            </div>
+          </div>`;
+        box.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+
+        const newBillInput = document.getElementById('redeem-bill-input');
+        newBillInput.addEventListener('input', () => {
+          const updatedBill = Math.max(0, Number(newBillInput.value || 0));
+          const updatedDisc = Math.round((updatedBill * v.percent) / 100);
+          const updatedFinal = Math.max(0, updatedBill - updatedDisc);
+          const heading = box.querySelector('.font-display');
+          const payLabel = box.querySelector('.text-\\[\\#0f766e\\]');
+          const waLink = document.getElementById('redeem-wa-link');
+          if (heading) heading.textContent = `Diskon ${v.percent}% (Potongan ${formatRp(updatedDisc)})`;
+          if (payLabel) payLabel.textContent = `Bayar: ${formatRp(updatedFinal)}`;
+          if (waLink) {
+            const nextText = encodeURIComponent(
+              `Halo CS Loundry ZaFa! Saya mau klaim Voucher Diskon resmi:\n` +
+              `• Kode Voucher: ${v.code}\n` +
+              `• Diskon: ${v.percent}%\n` +
+              `• Biaya Laundry: ${formatRp(updatedBill)}\n` +
+              `• Nominal Potongan: ${formatRp(updatedDisc)}\n` +
+              `• Total Bayar: ${formatRp(updatedFinal)}\n` +
+              `• ID Bukti Valid: ${lastProofId}\n` +
+              `Mohon diproses ya!`
+            );
+            waLink.href = `https://wa.me/${WA_NUMBER}?text=${nextText}`;
+          }
+        });
+      }
+
+      function handleRedeem() {
+        const input = document.getElementById('redeem-input');
+        const code = (input.value || '').trim().toUpperCase();
+        const box = document.getElementById('redeem-result-box');
+
+        if (!code) {
+          showToast('Masukkan kode redeem terlebih dahulu.', 'error');
+          return;
+        }
+
+        const idx = vouchers.findIndex((v) => v.code.toUpperCase() === code);
+        if (idx === -1) {
+          box.className = 'mt-6 brutal-card p-4 bg-rose-50 border-rose-600';
+          box.innerHTML = `
+            <div class="flex items-center gap-3 text-rose-700">
+              <i data-lucide="x-circle" class="w-6 h-6 shrink-0"></i>
+              <div>
+                <div class="font-bold text-sm">Kode "${code}" Tidak Ditemukan</div>
+                <div class="text-xs">Pastikan ejaan kode dari Status/Channel/Grup sudah benar atau cek di Web Dev.</div>
+              </div>
+            </div>`;
+          box.classList.remove('hidden');
+          if (window.lucide) lucide.createIcons();
+          return;
+        }
+
+        const v = vouchers[idx];
+        if (!v.active || v.used >= v.quota) {
+          box.className = 'mt-6 brutal-card p-4 bg-amber-50';
+          box.innerHTML = `
+            <div class="flex items-center gap-3 text-amber-800">
+              <i data-lucide="alert-triangle" class="w-6 h-6 shrink-0"></i>
+              <div>
+                <div class="font-bold text-sm">Kode "${v.code}" Sudah Habis / Nonaktif</div>
+                <div class="text-xs">Kuota klaim untuk kode ini sudah terpenuhi (${v.used}/${v.quota}).</div>
+              </div>
+            </div>`;
+          box.classList.remove('hidden');
+          if (window.lucide) lucide.createIcons();
+          return;
+        }
+
+        v.used += 1;
+        saveVouchers();
+        activeRedeemedVoucher = v;
+        lastProofId = 'ZF-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+        renderSampleCodes();
+        updateCalculator();
+        renderRedeemSuccessBox();
+
+        if (window.confetti) {
+          confetti({ particleCount: 70, spread: 60, origin: { y: 0.65 } });
+        }
+        showToast(`Voucher ${v.code} (Diskon ${v.percent}%) valid & siap dikirim ke WA!`, 'success');
+      }
+
+      function updateCalculator() {
+        const select = document.getElementById('calc-service');
+        const [, priceStr, unit] = select.value.split('|');
+        const price = Number(priceStr);
+        const qty = Number(document.getElementById('calc-qty').value);
+        const isExpress = document.getElementById('calc-express').checked;
+        const baseSubtotal = price * qty;
+        const expressFee = isExpress ? 1000 * qty : 0;
+        const subtotal = baseSubtotal + expressFee;
+        const pct = activeRedeemedVoucher ? activeRedeemedVoucher.percent : 0;
+        const discount = Math.round((subtotal * pct) / 100);
+        const total = Math.max(0, subtotal - discount);
+
+        document.getElementById('calc-unit-label').textContent = unit;
+        document.getElementById('calc-qty-display').textContent = `${qty} ${unit}`;
+        document.getElementById('calc-subtotal').textContent = formatRp(baseSubtotal);
+        const expressRow = document.getElementById('calc-express-row');
+        if (isExpress) {
+          expressRow.classList.remove('hidden');
+          document.getElementById('calc-express-fee').textContent = '+ ' + formatRp(expressFee);
+        } else {
+          expressRow.classList.add('hidden');
+        }
+        document.getElementById('calc-discount-label').textContent = `Potongan Voucher (${pct}%)`;
+        document.getElementById('calc-discount').textContent = '- ' + formatRp(discount);
+        document.getElementById('calc-total').textContent = formatRp(total);
+
+        const vBadge = document.getElementById('calc-voucher-badge');
+        if (activeRedeemedVoucher) {
+          vBadge.textContent = `Voucher ${activeRedeemedVoucher.code} (Diskon ${pct}% = -${formatRp(discount)})`;
+          vBadge.classList.remove('hidden');
+        } else {
+          vBadge.classList.add('hidden');
+        }
+      }
+
+      function renderDevList() {
+        const listEl = document.getElementById('dev-voucher-list');
+        document.getElementById('dev-count-pill').textContent = vouchers.filter((v) => v.active && v.used < v.quota).length;
+        listEl.innerHTML = '';
+
+        vouchers.forEach((v, idx) => {
+          const card = document.createElement('div');
+          card.className = `brutal-card p-4 flex flex-col justify-between gap-3 ${v.active ? 'bg-white' : 'bg-zinc-100 opacity-75'}`;
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono-code font-bold text-base">${v.code}</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold border border-[#111827] ${v.active ? 'bg-[#a7f3d0]' : 'bg-zinc-200'}">${v.active ? 'AKTIF' : 'NONAKTIF'}</span>
+                </div>
+                <div class="font-display font-bold text-lg text-[#ff5500] mt-0.5">Diskon ${v.percent}%</div>
+                <div class="text-[11px] text-zinc-600 mt-0.5">Target: ${v.note} • Terpakai: ${v.used}/${v.quota}</div>
+              </div>
+              <button data-del="${idx}" type="button" class="brutal-btn p-1.5 rounded-lg bg-rose-100 text-rose-700" title="Hapus kode">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-zinc-200">
+              <button data-share="${idx}" type="button" class="brutal-btn flex-1 px-3 py-1.5 rounded-lg bg-[#fbbf24] text-[11px] font-extrabold uppercase">
+                Salin Teks Share
+              </button>
+              <button data-toggle="${idx}" type="button" class="brutal-btn px-3 py-1.5 rounded-lg bg-white text-[11px] font-bold">
+                ${v.active ? 'Nonaktifkan' : 'Aktifkan'}
+              </button>
+            </div>`;
+          listEl.appendChild(card);
+        });
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function bindEvents() {
+        document.getElementById('btn-mode-main').addEventListener('click', () => setMode('main'));
+        document.getElementById('btn-mode-dev').addEventListener('click', () => setMode('dev'));
+
+        document.getElementById('btn-paste-code').addEventListener('click', async () => {
+          try {
+            const text = await navigator.clipboard.readText();
+            if (text) {
+              document.getElementById('redeem-input').value = text.trim().toUpperCase();
+              showToast('Kode berhasil ditempel!', 'success');
+            }
+          } catch (e) {
+            showToast('Ketik kode atau klik salah satu kode promo di bawah.', 'info');
+          }
+        });
+
+        document.getElementById('btn-redeem-now').addEventListener('click', handleRedeem);
+        document.getElementById('redeem-input').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') handleRedeem();
+        });
+
+        document.querySelectorAll('.service-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const val = `${card.dataset.service}|${card.dataset.price}|${card.dataset.unit}`;
+            document.getElementById('calc-service').value = val;
+            updateCalculator();
+            document.getElementById('kalkulator').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Layanan ${card.dataset.service} dipilih.`, 'info');
+          });
+        });
+
+        document.getElementById('calc-service').addEventListener('change', updateCalculator);
+        document.getElementById('calc-qty').addEventListener('input', updateCalculator);
+        document.getElementById('calc-express').addEventListener('change', updateCalculator);
+
+        document.getElementById('btn-order-wa').addEventListener('click', () => {
+          const [name, priceStr, unit] = document.getElementById('calc-service').value.split('|');
+          const qty = Number(document.getElementById('calc-qty').value);
+          const delivery = document.getElementById('calc-delivery').checked ? 'Ya, Antar Jemput' : 'Antar Sendiri';
+          const isExpress = document.getElementById('calc-express').checked;
+          const express = isExpress ? 'Kilat 1 Hari Jadi (+Rp 1.000/kg)' : 'Reguler';
+          const subtotal = (Number(priceStr) * qty) + (isExpress ? 1000 * qty : 0);
+          const totalText = document.getElementById('calc-total').textContent;
+          const voucherLine = activeRedeemedVoucher
+            ? `\n• Kode Voucher: ${activeRedeemedVoucher.code} (Diskon ${activeRedeemedVoucher.percent}% = -${formatRp(Math.round((subtotal * activeRedeemedVoucher.percent) / 100))})`
+            : '';
+
+          const msg = encodeURIComponent(
+            `Halo Loundry ZaFa! Saya mau pesan layanan:\n` +
+            `• Layanan: ${name}\n` +
+            `• Kecepatan: ${express}\n` +
+            `• Jumlah: ${qty} ${unit}\n` +
+            `• Pengiriman: ${delivery}${voucherLine}\n` +
+            `• Estimasi Total: ${totalText}\n` +
+            `Mohon info penjemputannya ya!`
+          );
+          window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
+        });
+
+        document.getElementById('btn-footer-wa').addEventListener('click', () => {
+          const msg = encodeURIComponent('Halo CS Loundry ZaFa, saya ingin bertanya tentang layanan laundry, kilat 1 hari jadi & antar jemput.');
+          window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
+        });
+
+        document.getElementById('btn-dev-unlock').addEventListener('click', () => {
+          const pin = document.getElementById('dev-pin-input').value.trim();
+          if (pin === DEV_PIN) {
+            devUnlocked = true;
+            document.getElementById('dev-lock-panel').classList.add('hidden');
+            document.getElementById('dev-dashboard').classList.remove('hidden');
+            renderDevList();
+            showToast('Berhasil masuk ke Web Dev!', 'success');
+          } else {
+            showToast('PIN salah! Silakan coba lagi.', 'error');
+          }
+        });
+
+        document.getElementById('dev-pin-input').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') document.getElementById('btn-dev-unlock').click();
+        });
+
+        document.getElementById('btn-dev-lock').addEventListener('click', () => {
+          devUnlocked = false;
+          document.getElementById('dev-pin-input').value = '';
+          document.getElementById('dev-dashboard').classList.add('hidden');
+          document.getElementById('dev-lock-panel').classList.remove('hidden');
+        });
+
+        document.getElementById('btn-gen-code').addEventListener('click', () => {
+          const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+          document.getElementById('dev-code').value = 'ZAFA' + rand;
+        });
+
+        document.getElementById('dev-create-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const code = document.getElementById('dev-code').value.trim().toUpperCase().replace(/\s+/g, '');
+          const percent = Math.min(100, Math.max(1, Number(document.getElementById('dev-percent').value)));
+          const quota = Number(document.getElementById('dev-quota').value);
+          const note = document.getElementById('dev-note').value;
+
+          if (!code || percent < 1) return;
+          if (vouchers.some((v) => v.code.toUpperCase() === code)) {
+            showToast(`Kode ${code} sudah ada! Gunakan kode lain.`, 'error');
+            return;
+          }
+
+          vouchers.unshift({
+            code,
+            percent,
+            quota,
+            used: 0,
+            note,
+            active: true,
+            createdAt: new Date().toISOString().slice(0, 10)
+          });
+          saveVouchers();
+          document.getElementById('dev-code').value = '';
+          renderDevList();
+          showToast(`Kode ${code} (Diskon ${percent}%) berhasil dibuat & aktif!`, 'success');
+        });
+
+        document.getElementById('dev-voucher-list').addEventListener('click', (e) => {
+          const delBtn = e.target.closest('[data-del]');
+          const shareBtn = e.target.closest('[data-share]');
+          const toggleBtn = e.target.closest('[data-toggle]');
+
+          if (delBtn) {
+            const idx = Number(delBtn.dataset.del);
+            vouchers.splice(idx, 1);
+            saveVouchers();
+            renderDevList();
+            showToast('Kode voucher dihapus.', 'info');
+          } else if (shareBtn) {
+            const v = vouchers[Number(shareBtn.dataset.share)];
+            const shareText =
+              `✨ PROMO LOUNDRY ZAFA ✨\n` +
+              `Dapatkan DISKON ${v.percent}% (Bisa Kilat 1 Hari Jadi, Antar Jemput & Setrika Uap Boiler)!\n` +
+              `Gunakan Kode Redeem: *${v.code}*\n` +
+              `Tukarkan di Website Resmi Loundry ZaFa & klaim ke WA CS: 085806959561`;
+            copyText(shareText);
+            showToast(`Teks promo kode ${v.code} (${v.percent}%) disalin! Siap paste ke Status/Grup.`, 'success');
+          } else if (toggleBtn) {
+            const v = vouchers[Number(toggleBtn.dataset.toggle)];
+            v.active = !v.active;
+            saveVouchers();
+            renderDevList();
+          }
+        });
+      }
+
+      loadVouchers();
+      renderSampleCodes();
+      updateCalculator();
+      bindEvents();
+      initButtonAnimations();
+      initScrollReveal();
+      if (window.lucide) lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
